@@ -80,13 +80,13 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
     setStage("cracking");
 
     timersRef.current.push(
-      window.setTimeout(() => setStage("flap-opening"), 520),
-      window.setTimeout(() => setStage("letter-rising"), 1220),
-      window.setTimeout(() => setStage("unfolding"), 2020),
+      window.setTimeout(() => setStage("flap-opening"), 460),
+      window.setTimeout(() => setStage("letter-rising"), 1140),
+      window.setTimeout(() => setStage("unfolding"), 1920),
       window.setTimeout(() => {
         setStage("reading");
         onMarkOpened(thread.id);
-      }, 2480)
+      }, 2350)
     );
   };
 
@@ -123,7 +123,7 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#181411]/82 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#181411]/85 backdrop-blur-xs overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={`Mektup: ${thread.subject}`}
@@ -168,12 +168,14 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={
                 stage === "unfolding"
-                  ? { opacity: 0, y: 24, scale: 0.95 }
-                  : { opacity: 1, y: 0, scale: 1 }
+                  ? { opacity: 0, y: 110, scale: 0.94 }
+                  : isFlapOpen
+                    ? { opacity: 1, y: 72, scale: 1 }
+                    : { opacity: 1, y: 0, scale: 1 }
               }
-              exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-[560px] my-auto pt-44 sm:pt-52 pb-8"
+              exit={{ opacity: 0, y: 110, scale: 0.95 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-[540px] my-auto pt-28 sm:pt-32 pb-16"
             >
               {/* 3D Perspective Stage */}
               <div className="relative w-full aspect-[1.52/1] perspective-1200 select-none">
@@ -189,16 +191,16 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
 
                 {/* LAYER 2 (z-20): Folded Parchment Letter Inside the Pocket */}
                 <motion.div
-                  initial={{ y: 26, opacity: 0.96, scale: 0.96 }}
+                  initial={{ y: 34, opacity: 0.98, scale: 0.97 }}
                   animate={
                     stage === "letter-rising"
-                      ? { y: -158, opacity: 1, scale: 1 }
+                      ? { y: -150, opacity: 1, scale: 1 }
                       : stage === "unfolding"
-                        ? { y: -200, opacity: 0, scale: 1.03 }
-                        : { y: 26, opacity: 0.96, scale: 0.96 }
+                        ? { y: -185, opacity: 0, scale: 1.03 }
+                        : { y: 34, opacity: 0.98, scale: 0.97 }
                   }
-                  transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-x-5 top-4 bottom-5 z-20 paper-texture rounded-sm border border-[#D4CBB8] shadow-[0_-4px_18px_rgba(28,25,23,0.14)] px-6 sm:px-8 pt-6 pb-8 overflow-hidden pointer-events-none"
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-x-6 top-6 bottom-5 z-20 paper-texture rounded-sm border border-[#D4CBB8] shadow-[0_-4px_18px_rgba(28,25,23,0.14)] px-6 sm:px-8 pt-6 pb-8 overflow-hidden pointer-events-none"
                 >
                   {/* Realistic horizontal fold crease across emerging parchment */}
                   <div
@@ -306,8 +308,8 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
                     zIndex: isFlapOpen ? 15 : 40,
                   }}
                   transition={{
-                    rotateX: { duration: 0.68, ease: [0.22, 1, 0.36, 1] },
-                    zIndex: { delay: isFlapOpen ? 0.26 : 0, duration: 0.01 },
+                    rotateX: { duration: 0.64, ease: [0.22, 1, 0.36, 1] },
+                    zIndex: { delay: isFlapOpen ? 0.24 : 0, duration: 0.01 },
                   }}
                   style={{
                     transformOrigin: "top center",
@@ -340,7 +342,7 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
                     </svg>
                   </div>
 
-                  {/* Back (Inner Lined) Flap Surface — visible when folded upward */}
+                  {/* Back (Inner Lined) Flap Surface — inverted Y coords so wide base stays welded to top hinge */}
                   <div
                     className="absolute inset-0"
                     style={{
@@ -373,13 +375,13 @@ export const EnvelopeOpenerModal: React.FC<EnvelopeOpenerModalProps> = ({
                         </pattern>
                       </defs>
                       <path
-                        d="M0,0 L560,0 L294,194 Q280,204 266,194 Z"
+                        d="M0,206 L560,206 L294,12 Q280,2 266,12 Z"
                         fill="#DFD4BD"
                         stroke="#C4B79D"
                         strokeWidth="1.5"
                       />
                       <path
-                        d="M0,0 L560,0 L294,194 Q280,204 266,194 Z"
+                        d="M0,206 L560,206 L294,12 Q280,2 266,12 Z"
                         fill="url(#innerLiningPattern)"
                       />
                     </svg>

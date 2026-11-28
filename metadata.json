@@ -1,0 +1,6 @@
+{
+  "name": "ProblemSolvers",
+  "description": "Nostaljik postahane atmosferinde dertlerinizi mektup olarak bırakın, ProblemSolvers ekibi sizin için çözüm mektupları yazsın.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
